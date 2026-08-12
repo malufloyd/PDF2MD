@@ -78,6 +78,15 @@ Neither installer is code-signed (no paid Apple Developer / Windows cert), so
 first launch shows Gatekeeper / SmartScreen warnings the user must click past
 (macOS: right-click → Open once).
 
+Distributables are published as GitHub Releases (they're too big for git and
+`dist/` is gitignored), one asset per OS on the same tag:
+```bash
+gh release create v1.0.0 dist/PDF2MD.dmg --title "PDF2MD v1.0.0" --notes "..."
+gh release upload v1.0.0 dist/PDF2MD-Setup.exe   # add the Windows build later
+```
+As of the v1.0.0 release only the macOS `.dmg` is attached — the Windows
+`PDF2MD-Setup.exe` still needs to be built on a Windows machine and uploaded.
+
 Install deps with `pip install -r requirements-dev.txt` (adds `pytest` and
 `pyinstaller` on top of the runtime deps in `requirements.txt`).
 
