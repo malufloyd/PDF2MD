@@ -59,6 +59,25 @@ on Windows):
 pyinstaller build/pyinstaller.spec --distpath dist --workpath build/work --noconfirm
 ```
 
+**Wrap the build into a double-click installer** (run *after* the PyInstaller
+build above, on the matching OS — installers are not cross-buildable either):
+
+- macOS — drag-to-Applications `.dmg` (uses native `hdiutil`, no extra deps):
+  ```bash
+  bash build/make_dmg.sh          # -> dist/PDF2MD.dmg
+  ```
+- Windows — `PDF2MD-Setup.exe` via [Inno Setup](https://jrsoftware.org/isdl.php)
+  (install it, then from the repo root):
+  ```powershell
+  iscc build\installer.iss        # -> dist\PDF2MD-Setup.exe
+  ```
+  The `.iss` packages the whole `dist/PDF2MD/` onedir folder; it has been
+  written but only exercised on Windows (no Windows env available here).
+
+Neither installer is code-signed (no paid Apple Developer / Windows cert), so
+first launch shows Gatekeeper / SmartScreen warnings the user must click past
+(macOS: right-click → Open once).
+
 Install deps with `pip install -r requirements-dev.txt` (adds `pytest` and
 `pyinstaller` on top of the runtime deps in `requirements.txt`).
 
@@ -94,8 +113,17 @@ ui/fonts/            Self-hosted variable woff2 fonts loaded over file:// (offli
                      automatically: pyinstaller.spec collects the whole ui/ folder.
 ui/app.js            Talks to window.pywebview.api.*; defines window.onProgress
                      and window.onComplete, which app/api.py calls into via
-                     evaluate_js as each file finishes.
+                     evaluate_js as each file finishes. Progress rows are built
+                     with textContent, never innerHTML: filenames come from disk
+                     and are untrusted (a PDF named `x<img onerror=...>.pdf` would
+                     otherwise run JS with access to window.pywebview.api). Basenames
+                     are split on both / and \ so they render right on Windows.
 ```
+
+The panel's vertical spacing is deliberately tuned so the whole form fits
+inside the window (`app/main.py` sets height=720) without a vertical
+scrollbar. If you add fields or grow the copy, re-check the fit rather than
+just letting it scroll.
 
 ### Conversion flow
 
