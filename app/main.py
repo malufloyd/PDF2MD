@@ -31,7 +31,7 @@ def run() -> None:
         width=900,
         height=680,
         min_size=(720, 560),
-        background_color="#14161a",
+        background_color="#0a0d0c",
     )
     api.set_window(window)
     webview.start()

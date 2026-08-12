@@ -79,11 +79,19 @@ app/main.py          Creates the pywebview window, wires Api to it, starts the
                      event loop. Resolves the ui/ folder differently in dev vs.
                      a PyInstaller-frozen build (see below).
 ui/index.html        Single-page UI: source picker, output-type checkboxes with
-                     conditional image-mode sub-options, progress list.
-ui/style.css         Design tokens (colors/spacing/typography) are centralized in
-                     a :root block at the top - the intended single entry point
-                     for a future visual redesign, kept separate from ui/app.js
-                     logic on purpose.
+                     conditional image-mode sub-options, progress list. Declares
+                     <meta charset="utf-8"> — required, the accented PT-BR copy
+                     mojibakes without it under webviews that don't default to UTF-8.
+ui/style.css         Dark "emerald premium" theme. Design tokens (colors/spacing/
+                     typography) are centralized in a :root block at the top - the
+                     intended single entry point for a future visual redesign, kept
+                     separate from ui/app.js logic on purpose. @font-face blocks at
+                     the very top load the bundled fonts locally (see ui/fonts/).
+ui/fonts/            Self-hosted variable woff2 fonts loaded over file:// (offline,
+                     no CDN/network): Space Grotesk (display/wordmark), Inter (body),
+                     JetBrains Mono (labels/paths/progress). All SIL OFL-1.1 (see
+                     OFL.txt / ATTRIBUTION.md) — OFL is AGPL-compatible. Bundled
+                     automatically: pyinstaller.spec collects the whole ui/ folder.
 ui/app.js            Talks to window.pywebview.api.*; defines window.onProgress
                      and window.onComplete, which app/api.py calls into via
                      evaluate_js as each file finishes.

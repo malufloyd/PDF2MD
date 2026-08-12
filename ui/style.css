@@ -1,30 +1,77 @@
 /* ==========================================================================
+   Bundled fonts — served locally (offline, file://). See ui/fonts/.
+   ========================================================================== */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-var.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
    Design tokens — everything a future redesign needs to touch lives here.
    ========================================================================== */
 :root {
-  --color-bg: #14161a;
-  --color-surface: #1c1f26;
-  --color-surface-raised: #23272f;
-  --color-border: #30343d;
-  --color-text: #e8e9ec;
-  --color-text-muted: #9298a3;
-  --color-accent: #6c8cff;
-  --color-accent-hover: #8aa3ff;
-  --color-success: #4ade80;
+  /* Deep emerald-black canvas, layered graphite surfaces. */
+  --color-bg: #0a0d0c;
+  --color-surface: #14181a;
+  --color-surface-raised: #1b2124;
+  --color-border: #232b27;
+  --color-border-highlight: #2e3a34; /* 1px light on top edge of cards */
+  --color-text: #e9eeeb;
+  --color-text-muted: #8a938e;
+
+  --color-accent: #3fbf8f;
+  --color-accent-hover: #57d3a4;
+  --color-accent-contrast: #04120c; /* text on top of the accent fill */
+  --color-accent-dim: rgba(63, 191, 143, 0.12);
+  --color-accent-glow: rgba(63, 191, 143, 0.35);
+
+  --color-success: #3fbf8f;
   --color-error: #f87171;
 
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  /* Kept for backwards-compat with the old token name. */
+  --font-family: var(--font-body);
+
   --font-size-base: 14px;
-  --font-size-lg: 22px;
+  --font-size-lg: 26px;
   --font-size-sm: 12px;
+  --font-size-xs: 11px;
 
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-xl: 32px;
+  --space-xl: 36px;
 
   --radius: 8px;
+  --radius-lg: 14px;
+
+  --shadow-panel: 0 18px 48px -24px rgba(0, 0, 0, 0.9);
+  --shadow-raised: 0 1px 0 0 var(--color-border-highlight) inset,
+    0 12px 32px -20px rgba(0, 0, 0, 0.85);
+  --glow-accent: 0 0 0 1px rgba(63, 191, 143, 0.35),
+    0 10px 34px -12px var(--color-accent-glow);
+
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
@@ -38,8 +85,19 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-family);
+  font-family: var(--font-body);
   font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Faint emerald aura at the top, dissolving into the canvas. */
+  background-image: radial-gradient(
+    120% 60% at 50% -10%,
+    rgba(63, 191, 143, 0.1),
+    transparent 60%
+  );
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 .app {
@@ -48,21 +106,43 @@ body {
   padding: var(--space-xl) var(--space-lg) var(--space-lg);
 }
 
+/* ==========================================================================
+   Header / wordmark (the signature element)
+   ========================================================================== */
 .app-header {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  /* Emerald hairline that fades out to the right. */
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      var(--color-accent),
+      rgba(63, 191, 143, 0.15) 45%,
+      transparent 80%
+    )
+    1;
 }
 
 .app-header h1 {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* The "2" is the conversion pivot — the one bright mark in the wordmark. */
+.wm-pivot {
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
 .subtitle {
-  margin: var(--space-xs) 0 0;
+  margin: var(--space-sm) 0 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
@@ -77,22 +157,25 @@ body {
 .field {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-raised);
 }
 
 .field h2 {
-  margin: 0 0 var(--space-sm);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.18em;
   color: var(--color-text-muted);
 }
 
 .field--actions {
   background: none;
   border: none;
+  box-shadow: none;
   padding: 0;
 }
 
@@ -100,18 +183,27 @@ body {
    Buttons
    ========================================================================== */
 .btn {
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: var(--font-size-base);
+  font-weight: 500;
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius);
   border: 1px solid var(--color-border);
   background: var(--color-surface-raised);
   color: var(--color-text);
   cursor: pointer;
+  transition: border-color var(--transition), background var(--transition),
+    transform var(--transition), box-shadow var(--transition);
 }
 
 .btn:hover {
   border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
 }
 
 .btn:disabled {
@@ -119,21 +211,40 @@ body {
   cursor: not-allowed;
 }
 
+/* The primary button is the single glowing element on the page. */
 .btn--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #0c0e12;
+  color: var(--color-accent-contrast);
   font-weight: 600;
+  letter-spacing: 0.01em;
   width: 100%;
   padding: var(--space-md);
+  box-shadow: var(--glow-accent);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(87, 211, 164, 0.4),
+    0 16px 40px -12px var(--color-accent-glow);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn--primary:disabled {
+  box-shadow: none;
 }
 
 .btn--secondary {
   background: none;
+}
+
+.btn--secondary:hover {
+  background: var(--color-accent-dim);
 }
 
 /* ==========================================================================
@@ -147,7 +258,8 @@ body {
 }
 
 .path-display {
-  margin: var(--space-sm) 0 0;
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--color-text);
   word-break: break-all;
@@ -159,21 +271,42 @@ body {
 }
 
 .path-display code {
-  background: var(--color-surface-raised);
-  padding: 1px 5px;
+  font-family: var(--font-mono);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  padding: 1px 6px;
   border-radius: 4px;
 }
 
 /* ==========================================================================
-   Checkboxes / radios
+   Checkboxes / radios — custom controls
    ========================================================================== */
 .checkbox-row,
 .radio-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-sm);
-  padding: var(--space-xs) 0;
+  padding: var(--space-sm) 0;
   cursor: pointer;
+}
+
+/* Output-type checkboxes read as selectable cards. */
+.checkbox-row {
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 calc(-1 * var(--space-sm));
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.checkbox-row:hover {
+  border-color: var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.checkbox-row:has(input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
 }
 
 .checkbox-row small,
@@ -181,8 +314,75 @@ body {
   color: var(--color-text-muted);
 }
 
+/* The native control is replaced by a drawn box/dot. */
+.checkbox-row input,
+.radio-row input {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-border-highlight);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+  position: relative;
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+}
+
+.checkbox-row input {
+  border-radius: 5px;
+  margin-top: 1px;
+}
+
+.radio-row input {
+  border-radius: 50%;
+}
+
+.checkbox-row input:hover,
+.radio-row input:hover {
+  border-color: var(--color-accent);
+}
+
+.checkbox-row input:checked,
+.radio-row input:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+/* Checkmark. */
+.checkbox-row input:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-accent-contrast);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Radio dot. */
+.radio-row input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--color-accent-contrast);
+}
+
+.checkbox-row input:focus-visible,
+.radio-row input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+}
+
 .sub-options {
-  margin: var(--space-xs) 0 var(--space-sm) var(--space-lg);
+  margin: var(--space-sm) 0 var(--space-xs) calc(var(--space-lg) + var(--space-xs));
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
 }
@@ -196,7 +396,7 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: 2px;
   max-height: 240px;
   overflow-y: auto;
 }
@@ -204,17 +404,42 @@ body {
 .progress-item {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 6px;
+  animation: progress-in 220ms ease both;
+}
+
+@keyframes progress-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .progress-item .status {
-  width: 14px;
+  width: 16px;
   text-align: center;
+  flex-shrink: 0;
+}
+
+.progress-item.ok {
+  background: var(--color-accent-dim);
 }
 
 .progress-item.ok .status {
   color: var(--color-success);
+}
+
+.progress-item.error {
+  background: rgba(248, 113, 113, 0.1);
 }
 
 .progress-item.error .status {
@@ -232,9 +457,31 @@ body {
 .progress-item .error-msg {
   color: var(--color-error);
   font-size: var(--font-size-sm);
+  width: 100%;
+  padding-left: calc(16px + var(--space-sm));
 }
 
 .summary {
   margin: var(--space-md) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+}
+
+#open-output {
+  margin-top: var(--space-md);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .btn--primary:hover:not(:disabled) {
+    transform: none;
+  }
 }
