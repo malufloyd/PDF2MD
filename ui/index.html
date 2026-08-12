@@ -1,0 +1,79 @@
+<title>PDF2MD</title>
+<link rel="stylesheet" href="style.css" />
+
+<div class="app">
+  <header class="app-header">
+    <h1>PDF2MD</h1>
+    <p class="subtitle">Converta PDFs em Markdown &mdash; para IA ou para humanos</p>
+  </header>
+
+  <main class="panel">
+    <section class="field">
+      <h2>Origem</h2>
+      <div class="source-row">
+        <button id="pick-file" class="btn">Selecionar arquivo</button>
+        <button id="pick-folder" class="btn">Selecionar pasta</button>
+      </div>
+      <p id="source-path" class="path-display path-display--empty">Nenhum arquivo ou pasta selecionado</p>
+    </section>
+
+    <section class="field">
+      <h2>Saída</h2>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="out-ai" />
+        <span>Para IA <small>(otimizado para poucos tokens)</small></span>
+      </label>
+      <div id="ai-options" class="sub-options" hidden>
+        <label class="radio-row">
+          <input type="radio" name="ai-image-mode" value="none" checked />
+          <span>Tabelas em Markdown, sem imagens</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="ai-image-mode" value="refs" />
+          <span>Tabelas em Markdown, imagens como referência de arquivo</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="ai-image-mode" value="plain" />
+          <span>Só texto corrido, sem tabelas nem imagens</span>
+        </label>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="out-human" />
+        <span>Para Humanos <small>(mantém formatação original)</small></span>
+      </label>
+      <div id="human-options" class="sub-options" hidden>
+        <label class="radio-row">
+          <input type="radio" name="human-image-mode" value="embed" checked />
+          <span>Extrair imagens e embutir no Markdown</span>
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="human-image-mode" value="none" />
+          <span>Só texto e tabelas, sem imagens</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2>Pasta de destino</h2>
+      <div class="source-row">
+        <p id="output-path" class="path-display">Pasta <code>MD</code> ao lado da origem</p>
+        <button id="pick-output" class="btn btn--secondary">Escolher outra pasta</button>
+      </div>
+    </section>
+
+    <section class="field field--actions">
+      <button id="convert" class="btn btn--primary" disabled>Converter</button>
+    </section>
+
+    <section id="progress-section" class="field" hidden>
+      <h2>Progresso</h2>
+      <ul id="progress-list" class="progress-list"></ul>
+      <p id="summary" class="summary" hidden></p>
+      <button id="open-output" class="btn btn--secondary" hidden>Abrir pasta de saída</button>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>

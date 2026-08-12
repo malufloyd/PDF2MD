@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Design tokens — everything a future redesign needs to touch lives here.
+   ========================================================================== */
+:root {
+  --color-bg: #14161a;
+  --color-surface: #1c1f26;
+  --color-surface-raised: #23272f;
+  --color-border: #30343d;
+  --color-text: #e8e9ec;
+  --color-text-muted: #9298a3;
+  --color-accent: #6c8cff;
+  --color-accent-hover: #8aa3ff;
+  --color-success: #4ade80;
+  --color-error: #f87171;
+
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-size-base: 14px;
+  --font-size-lg: 22px;
+  --font-size-sm: 12px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  --radius: 8px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+.app-header {
+  margin-bottom: var(--space-lg);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ==========================================================================
+   Panel / fields
+   ========================================================================== */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.field {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.field h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.field--actions {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--color-accent);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0c0e12;
+  font-weight: 600;
+  width: 100%;
+  padding: var(--space-md);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.btn--secondary {
+  background: none;
+}
+
+/* ==========================================================================
+   Source / output rows
+   ========================================================================== */
+.source-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.path-display {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  word-break: break-all;
+  flex: 1;
+}
+
+.path-display--empty {
+  color: var(--color-text-muted);
+}
+
+.path-display code {
+  background: var(--color-surface-raised);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Checkboxes / radios
+   ========================================================================== */
+.checkbox-row,
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  cursor: pointer;
+}
+
+.checkbox-row small,
+.radio-row small {
+  color: var(--color-text-muted);
+}
+
+.sub-options {
+  margin: var(--space-xs) 0 var(--space-sm) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Progress list
+   ========================================================================== */
+.progress-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.progress-item .status {
+  width: 14px;
+  text-align: center;
+}
+
+.progress-item.ok .status {
+  color: var(--color-success);
+}
+
+.progress-item.error .status {
+  color: var(--color-error);
+}
+
+.progress-item.pending .status {
+  color: var(--color-text-muted);
+}
+
+.progress-item .name {
+  word-break: break-all;
+}
+
+.progress-item .error-msg {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.summary {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+}
