@@ -29,8 +29,8 @@ def run() -> None:
         str(UI_DIR / "index.html"),
         js_api=api,
         width=900,
-        height=680,
-        min_size=(720, 560),
+        height=720,
+        min_size=(720, 600),
         background_color="#0a0d0c",
     )
     api.set_window(window)

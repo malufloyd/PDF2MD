@@ -103,15 +103,15 @@ body {
 .app {
   max-width: 640px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
 }
 
 /* ==========================================================================
    Header / wordmark (the signature element)
    ========================================================================== */
 .app-header {
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
   /* Emerald hairline that fades out to the right. */
   border-bottom: 1px solid transparent;
   border-image: linear-gradient(
@@ -151,19 +151,19 @@ body {
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-md);
 }
 
 .field {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
   box-shadow: var(--shadow-raised);
 }
 
 .field h2 {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--space-sm);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   font-weight: 500;
@@ -258,7 +258,7 @@ body {
 }
 
 .path-display {
-  margin: var(--space-md) 0 0;
+  margin: var(--space-sm) 0 0;
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   color: var(--color-text);
@@ -286,13 +286,13 @@ body {
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
-  padding: var(--space-sm) 0;
+  padding: var(--space-xs) 0;
   cursor: pointer;
 }
 
 /* Output-type checkboxes read as selectable cards. */
 .checkbox-row {
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-xs) var(--space-md);
   margin: 0 calc(-1 * var(--space-sm));
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -380,7 +380,7 @@ body {
 }
 
 .sub-options {
-  margin: var(--space-sm) 0 var(--space-xs) calc(var(--space-lg) + var(--space-xs));
+  margin: var(--space-xs) 0 var(--space-xs) calc(var(--space-lg) + var(--space-xs));
   padding-left: var(--space-md);
   border-left: 1px solid var(--color-border);
   display: flex;
