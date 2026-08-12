@@ -66,3 +66,24 @@ O resultado fica em `dist/PDF2MD.app` (macOS) ou `dist/PDF2MD/PDF2MD.exe`
 > Windows disponível neste ambiente para confirmar na prática. Se der
 > algum problema específico de Windows ao gerar ou rodar o `.exe`, me
 > avise o erro que ajusto.
+
+## Licença
+
+Este projeto usa [pymupdf4llm](https://github.com/pymupdf/RAG) (PyMuPDF),
+licenciado em AGPL-3.0. Por isso o PDF2MD é distribuído sob a mesma licença
+— veja [LICENSE](LICENSE).
+
+```
+PDF2MD - conversor de PDF para Markdown
+Copyright (C) 2026  Rodrigo Maluf Ferraz
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+```
