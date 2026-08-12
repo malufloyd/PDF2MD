@@ -18,6 +18,16 @@ window loads local HTML/CSS/JS directly from disk (`file://`, no HTTP
 server), and the frontend calls into Python via `window.pywebview.api`
 (in-process, not a network call).
 
+## License and distribution
+
+Public repo: https://github.com/malufloyd/PDF2MD. Licensed AGPL-3.0 (see
+`LICENSE`) — this is a hard requirement, not a preference: `pymupdf4llm`
+(PyMuPDF) is itself AGPL-3.0/commercial dual-licensed, and combining it into
+a distributed work requires the whole work to be AGPL-3.0 too, absent a
+commercial PyMuPDF license from Artifex. Keep this in mind before adding a
+dependency with a stricter or incompatible license, and before suggesting a
+different license for this project.
+
 ## Commands
 
 Always work inside the venv:
