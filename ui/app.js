@@ -81,9 +81,21 @@
   function addProgressItem(file, status, error) {
     const li = document.createElement("li");
     li.className = `progress-item ${status}`;
-    const name = file.split("/").pop();
-    const icon = status === "ok" ? "✓" : "✕";
-    li.innerHTML = `<span class="status">${icon}</span><span class="name">${name}</span>`;
+    // Split on both separators so basenames come out right on Windows (\) too.
+    const name = file.split(/[/\\]/).pop();
+
+    // Build via textContent, never innerHTML: the filename comes from disk and
+    // could contain HTML (e.g. a PDF named `x<img onerror=...>.pdf`), which
+    // would otherwise execute JS with access to window.pywebview.api.
+    const statusEl = document.createElement("span");
+    statusEl.className = "status";
+    statusEl.textContent = status === "ok" ? "✓" : "✕";
+    const nameEl = document.createElement("span");
+    nameEl.className = "name";
+    nameEl.textContent = name;
+    li.appendChild(statusEl);
+    li.appendChild(nameEl);
+
     if (error) {
       const errEl = document.createElement("div");
       errEl.className = "error-msg";
@@ -101,6 +113,7 @@
       ],
       ai_image_mode: selectedImageMode("ai-image-mode"),
       human_image_mode: selectedImageMode("human-image-mode"),
+      output_root: outputRoot,
     };
 
     resetProgressUI();
@@ -125,8 +138,12 @@
         ? `${done} arquivo(s) convertido(s), ${errors} com erro.`
         : `${done} arquivo(s) convertido(s) com sucesso.`;
 
-    els["open-output"].hidden = false;
-    els["open-output"].onclick = () => window.pywebview.api.open_output_folder(outRoot);
+    // Only offer to open the output folder if something was actually written -
+    // with 0 conversions the MD folder may not exist yet.
+    if (done > 0) {
+      els["open-output"].hidden = false;
+      els["open-output"].onclick = () => window.pywebview.api.open_output_folder(outRoot);
+    }
   };
 
   async function restorePrefs() {
@@ -135,6 +152,11 @@
 
     els["out-ai"].checked = prefs.output_types.includes("ai");
     els["out-human"].checked = prefs.output_types.includes("human");
+
+    if (prefs.output_root) {
+      outputRoot = prefs.output_root;
+      els["output-path"].textContent = prefs.output_root;
+    }
 
     if (prefs.ai_image_mode) {
       const el = document.querySelector(

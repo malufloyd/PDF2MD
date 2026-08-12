@@ -106,7 +106,11 @@ point for testing/exercising the whole thing headlessly (see
 `_run_conversion` directly, no real pywebview window needed):
 
 1. `batch.find_pdfs(source)` — recurses if `source` is a folder, or returns a
-   1-item list if it's a single PDF.
+   1-item list if it's a single PDF. When the UI passes no explicit output
+   folder, `_run_conversion` defaults `out_root` to `<source_root>/MD` — i.e.
+   an `MD` subfolder *inside* the source folder (for a single-file source,
+   the PDF's parent folder), not a sibling. The UI copy must say "na pasta de
+   origem", never "ao lado".
 2. For each PDF: `batch.output_dir_for(...)` gives the mirrored output
    folder; `convert_ai`/`convert_human` from `converter.py` run based on
    which output types were checked; results are written as

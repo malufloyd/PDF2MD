@@ -13,7 +13,7 @@ DEFAULTS: dict = {
     "output_types": ["ai", "human"],
     "ai_image_mode": "none",
     "human_image_mode": "embed",
-    "output_root": None,  # None = default "MD" subfolder next to the source
+    "output_root": None,  # None = default "MD" subfolder inside the source folder
 }
 
 
@@ -26,7 +26,7 @@ def load_prefs() -> dict:
     if not path.exists():
         return dict(DEFAULTS)
     try:
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return dict(DEFAULTS)
     prefs = dict(DEFAULTS)
@@ -39,4 +39,4 @@ def save_prefs(prefs: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     merged = dict(DEFAULTS)
     merged.update({k: v for k, v in prefs.items() if k in DEFAULTS})
-    path.write_text(json.dumps(merged, indent=2))
+    path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
